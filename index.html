@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chesstter — a card-driven tower defence on an 8×8 board</title>
+  <meta name="description" content="Chesstter is a turn-based, card-driven tower defence on an 8×8 board. Play cards, build towers, march your destination to victory.">
+  <link rel="icon" type="image/webp" href="assets/pawn_blue.webp">
+  <link rel="apple-touch-icon" href="assets/pawn_blue.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">
+    <img src="assets/pawn_blue.webp" alt="" width="32" height="32">
+    <span>Chesstter</span>
+  </a>
+  <nav class="nav">
+    <a href="#how" data-i18n="nav.how">How it plays</a>
+    <a href="#world" data-i18n="nav.world">Campaign</a>
+    <a href="#cards" data-i18n="nav.cards">Cards &amp; towers</a>
+    <a href="#hub" data-i18n="nav.hub">The hub</a>
+  </nav>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" title="English">EN</button>
+      <button type="button" data-set-lang="fa" title="فارسی">فا</button>
+    </div>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" data-set-theme="light" data-i18n-title="theme.light" title="Light">☀</button>
+      <button type="button" data-set-theme="dark" data-i18n-title="theme.dark" title="Dark">☾</button>
+      <button type="button" data-set-theme="black" data-i18n-title="theme.black" title="Black">●</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker" data-i18n="hero.kicker">Turn-based · card-driven · tower defence</p>
+      <h1 data-i18n="hero.title">Hold the line on an 8×8 board.</h1>
+      <p class="lead" data-i18n="hero.lead">Chesstter is a turn-based tower defence played like a duel of decks. You play cards to place towers and fighters on the board. The enemy AI plays its own deck and marches on your destination. Win the battle when the enemy deck runs dry and the board is clear — lose if your destination falls, or you cannot draw.</p>
+      <div class="cta">
+        <a class="btn primary" href="#world" data-i18n="hero.cta1">See the campaign</a>
+        <a class="btn" href="#how" data-i18n="hero.cta2">How it plays</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img class="board" src="assets/board/board_simple.png" alt="" width="512" height="512">
+      <img class="piece p1" src="assets/towers/balista.png" alt="">
+      <img class="piece p2" src="assets/units/destination1.png" alt="">
+      <img class="piece p3" src="assets/towers/tempestfang_wyrm.png" alt="">
+      <img class="piece p4" src="assets/units/resource_tree.png" alt="">
+      <img class="piece p5" src="assets/towers/cannon.png" alt="">
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <h2 data-i18n="how.title">Three moves, one goal</h2>
+    <ol class="steps">
+      <li>
+        <span class="num">1</span>
+        <h3 data-i18n="how.s1t">Play your cards</h3>
+        <p data-i18n="how.s1p">Place towers, warriors and board-wide effects. Every card has a type, a rarity and tags that define what it can touch.</p>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <h3 data-i18n="how.s2t">End the turn</h3>
+        <p data-i18n="how.s2p">Hit the bell or press Space. The enemy AI spends its cards and its units march one step closer to your destination.</p>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <h3 data-i18n="how.s3t">Outlast the deck</h3>
+        <p data-i18n="how.s3p">Damage, statuses and Focus decide each fight. Win when the enemy has no cards left and no one left on the board.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="world" class="section alt">
+    <h2 data-i18n="world.title">A campaign of factions</h2>
+    <p class="section-lead" data-i18n="world.lead">Every faction is a different enemy deck with its own rules and modifiers. Beat one, return to the hub, meet the next. Lose, and the campaign sends you back to the first.</p>
+    <div class="cards-grid factions">
+      <article class="tile">
+        <h3 data-i18n="world.f1t">Training Dummies</h3>
+        <p data-i18n="world.f1p">Harmless pawns to get you started.</p>
+      </article>
+      <article class="tile">
+        <h3 data-i18n="world.f2t">Glass Scouts</h3>
+        <p data-i18n="world.f2p">Fragile, but they come in pairs.</p>
+      </article>
+      <article class="tile">
+        <h3 data-i18n="world.f3t">Pawn Scouts</h3>
+        <p data-i18n="world.f3p">A handful of scouts probe your defenses.</p>
+      </article>
+      <article class="tile">
+        <h3 data-i18n="world.f4t">Pawn Legion</h3>
+        <p data-i18n="world.f4p">The legion marches with glass-pawn skirmishers at its side.</p>
+      </article>
+      <article class="tile">
+        <h3 data-i18n="world.f5t">Pawn Horde</h3>
+        <p data-i18n="world.f5p">Everything they have left, all at once.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="cards" class="section">
+    <h2 data-i18n="cards.title">Cards, towers and strange relics</h2>
+    <p class="section-lead" data-i18n="cards.lead">Cards in six rarities, from trash to divine. Some you buy in the hub; others you earn through achievements and campaigns.</p>
+    <div class="shelf">
+      <figure><img src="assets/cards/bird_of_rebirth.png" alt=""><figcaption data-i18n="cards.c1">Bird of Rebirth</figcaption></figure>
+      <figure><img src="assets/cards/pot_of_cheat.png" alt=""><figcaption data-i18n="cards.c2">Pot of Cheat</figcaption></figure>
+      <figure><img src="assets/cards/axe_of_reed.png" alt=""><figcaption data-i18n="cards.c3">Axe of Reed</figcaption></figure>
+      <figure><img src="assets/cards/quiver_of_plenty.png" alt=""><figcaption data-i18n="cards.c4">Quiver of Plenty</figcaption></figure>
+      <figure><img src="assets/cards/spring_of_renewal.png" alt=""><figcaption data-i18n="cards.c5">Spring of Renewal</figcaption></figure>
+      <figure><img src="assets/cards/undying.png" alt=""><figcaption data-i18n="cards.c6">Undying</figcaption></figure>
+      <figure><img src="assets/cards/team_switch.png" alt=""><figcaption data-i18n="cards.c7">Team Switch</figcaption></figure>
+      <figure><img src="assets/cards/reclaim_blueprint.png" alt=""><figcaption data-i18n="cards.c8">Reclaim Blueprint</figcaption></figure>
+      <figure><img src="assets/towers/balista.png" alt=""><figcaption data-i18n="cards.t1">Ballista</figcaption></figure>
+      <figure><img src="assets/towers/cannon.png" alt=""><figcaption data-i18n="cards.t2">Cannon</figcaption></figure>
+      <figure><img src="assets/towers/tempestfang_wyrm.png" alt=""><figcaption data-i18n="cards.t3">Tempestfang Wyrm</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="hub" class="section alt">
+    <h2 data-i18n="hub.title">Between battles: the hub</h2>
+    <div class="cols">
+      <article class="tile">
+        <h3 data-i18n="hub.a1t">Loot &amp; banking</h3>
+        <p data-i18n="hub.a1p">What you earn in battle is banked when you return. Spend gold on new cards and deck edits.</p>
+      </article>
+      <article class="tile">
+        <h3 data-i18n="hub.a2t">Upgrades &amp; research</h3>
+        <p data-i18n="hub.a2p">A research tree of permanent unlocks carries your run forward, roguelite style.</p>
+      </article>
+      <article class="tile">
+        <h3 data-i18n="hub.a3t">Achievements</h3>
+        <p data-i18n="hub.a3p">Nine accomplishments — from First Victory to Untouchable — each an ornament and one may unlock a card.</p>
+      </article>
+      <article class="tile">
+        <h3 data-i18n="hub.a4t">The glossary</h3>
+        <p data-i18n="hub.a4p">Effects stay hidden on a card face until you discover them. Play, observe, and fill in the glossary.</p>
+      </article>
+    </div>
+    <div class="ach-row" aria-hidden="true">
+      <img src="assets/ach/first_victory.png" alt="">
+      <img src="assets/ach/first_blood.png" alt="">
+      <img src="assets/ach/gold_pick.png" alt="">
+      <img src="assets/ach/lumberjack.png" alt="">
+      <img src="assets/ach/pest_control.png" alt="">
+      <img src="assets/ach/untouchable.png" alt="">
+      <img src="assets/ach/conqueror.png" alt="">
+      <img src="assets/ach/armed_and_dangerous.png" alt="">
+      <img src="assets/ach/hidden.png" alt="">
+    </div>
+  </section>
+
+  <section class="section faq">
+    <h2 data-i18n="faq.title">Questions</h2>
+    <details>
+      <summary data-i18n="faq.q1">How do I win a battle?</summary>
+      <p data-i18n="faq.a1">When the enemy has no cards left and no enemies on the board.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q2">How do I lose?</summary>
+      <p data-i18n="faq.a2">Your destination is destroyed, or you cannot draw a card at the start of your turn.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q3">What are the controls?</summary>
+      <p data-i18n="faq.a3">Left click a tile to select it, click a card to select it, press Space (or the bell) to end the turn, Esc for the pause menu. Backtick opens the developer console.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q4">What is Chesstter built with?</summary>
+      <p data-i18n="faq.a4">Godot 4.7 and GDScript.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="assets/pawn_blue.webp" alt="" width="24" height="24">
+  <span data-i18n="foot.text">Chesstter — made in Godot 4.7.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
